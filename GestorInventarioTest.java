@@ -54,7 +54,7 @@ public class GestorInventarioTest {
      * Test of calcularPrecioFinal method, of class GestorInventario. Caso Normal/Invalido
      */
     @Test
-    void rechazaPrecioNegativo() {
+    void testRechazaPrecioNegativo() {
         //preparar
         GestorInventario gestor = new GestorInventario();
 
@@ -62,5 +62,16 @@ public class GestorInventarioTest {
         assertThrows(IllegalArgumentException.class,() -> gestor.calcularPrecioFinal(-100, 10, false));
     }
 
+    /**
+     * Test of calcularPrecioFinal method, of class GestorInventario. Caso Normal/Invalido
+     */
+    @Test
+    void testRechazaDescuentoNegativo() {
+        // preparar
+        GestorInventario gestor = new GestorInventario();
+
+        //actuar y resultado
+        assertThrows(IllegalArgumentException.class,() -> gestor.calcularPrecioFinal(100, -10, false));
+    }
     
 }
