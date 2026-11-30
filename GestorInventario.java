@@ -14,11 +14,15 @@ public class GestorInventario {
      * @param porcentajeDescuento porcentaje de descuento del articulo
      * @param esClienteFrecuente en caso de ser, tiene un descuento del 5%
      * @return precio final del producto
-     * @throws IllegalArgumentException 
+     * @throws IllegalArgumentException asegurarse que el precio y el descuento sea coherente y posible
      */
     public double calcularPrecioFinal(double precioBase, double porcentajeDescuento, boolean esClienteFrecuente) {
         if (precioBase < 0) {
             throw new IllegalArgumentException("El precio no puede ser negativo");
+        }
+        
+        if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {
+            throw new IllegalArgumentException("El descuento no puede ser negativo o mayor a 100%");
         }
 
         double descuento = precioBase * (porcentajeDescuento / 100);
