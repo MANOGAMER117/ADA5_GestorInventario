@@ -1,7 +1,8 @@
 # ADA5_GestorInventario
 Repositorio de Jose Manuel Gomez Chan
 
-3 pruebas añadidas
-normal, limite y normal/invalido
+4 pruebas añadidas
+normal, limite y normal/invalido, normal/invalido
 
-una prueba daba error, pero el código original fue corregido y ahora da un resultado correcto
+codigo corregido para que las pruebas pasen correctamente, especificamente verificar que el stock devuelva correctamente si hay o no
+y verificar que los descuentos no puedan ser negativos o mayores a 100%
