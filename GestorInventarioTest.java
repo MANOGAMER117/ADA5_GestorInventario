@@ -74,4 +74,29 @@ public class GestorInventarioTest {
         assertThrows(IllegalArgumentException.class,() -> gestor.calcularPrecioFinal(100, -10, false));
     }
     
+    /**
+     * Test of generarCodigoLote method, of class GestorInventario. Caso Normal/Invalido
+     */
+    @Test
+    void testRechazaCategoriaNula() {
+        //preparar
+        GestorInventario gestor = new GestorInventario();
+        //actuar
+        String resultado = gestor.generarCodigoLote(null, 15);
+        //resultado
+        assertNull(resultado);
+    }
+    
+    /**
+     * Test of generarCodigoLote method, of class GestorInventario. Caso Normal/Invalido
+     */
+    @Test
+    void testRechazaNumeroDeLoteNegativo() {
+        //preparar
+        GestorInventario gestor = new GestorInventario();
+        //actuar
+        String resultado = gestor.generarCodigoLote("alimentos", -5);
+        //resultado
+        assertNull(resultado);
+    }
 }
