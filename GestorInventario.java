@@ -48,5 +48,23 @@ public class GestorInventario {
         }
         return stockActual >= cantidadSolicitada;
     }
+    
+     /**
+     * Genera un código de lote formado por la categoría y el número del lote
+     *
+     * Se le asigna el formato adecuado al texto.
+     *
+     * @param categoria categoría a la que pertenece el producto
+     * @param numero número del lote
+     * @return código de lote con el formato CATEGORIA-NUM, verificando que no sea negativo el numero
+     */
+    public String generarCodigoLote(String categoria, int numero) {
+
+        if (categoria == null || categoria.isBlank() || numero <= 0) {
+            return null;
+        }
+
+        return categoria.trim().toUpperCase() + "-" + numero;
+    }
 }
 
